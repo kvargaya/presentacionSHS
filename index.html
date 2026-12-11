@@ -17,6 +17,6 @@ document.querySelectorAll('details.form').forEach(panel=>panel.addEventListener(
 .hsfc-DataPrivacyField { display: flex; flex-direction: column; }
 .hsfc-DataPrivacyField > .hsfc-Row:has(+ .hsfc-Row input[name="LEGAL_CONSENT.processing"]):has(> .hsfc-RichText) { order: -2; }
 .hsfc-DataPrivacyField > .hsfc-Row:has(input[name="LEGAL_CONSENT.processing"]) { order: -1; }
-.hsfc-DataPrivacyField:has(> .hsfc-Row > .hsfc-RichText):has(> .hsfc-Row:has(> .hsfc-RichText) + .hsfc-Row input[name="LEGAL_CONSENT.processing"]) > .hsfc-Row:has(> .hsfc-RichText):has(+ .hsfc-Row input[name^="LEGAL_CONSENT.subscription_type_"]) { display: none; }
+.hsfc-DataPrivacyField:has(> .hsfc-Row:nth-child(3) > .hsfc-RichText):has(input[name="LEGAL_CONSENT.processing"]) > .hsfc-Row:has(> .hsfc-RichText):has(+ .hsfc-Row input[name^="LEGAL_CONSENT.subscription_type_"]) { display: none; }
 </style>`;frame.srcdoc='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+privacyStyle+'<body>'+wrapper.outerHTML+script.outerHTML+'</body></html>';slot.append(frame)}));
 </script></body></html>
