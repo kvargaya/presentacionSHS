@@ -13,13 +13,10 @@ function updateNav(){let current=null;for(const link of links){if(document.query
 addEventListener('scroll',updateNav,{passive:true});updateNav();
 function brand(isUcsp){document.querySelector('#ucsp').hidden=!isUcsp;document.querySelector('#com').hidden=isUcsp;document.querySelector('#showU').setAttribute('aria-pressed',String(isUcsp));document.querySelector('#showC').setAttribute('aria-pressed',String(!isUcsp))}
 document.querySelector('#showU').onclick=()=>brand(true);document.querySelector('#showC').onclick=()=>brand(false);document.querySelector('#jump').onclick=()=>{brand(true);document.querySelector('#showU').focus()};
-document.querySelectorAll('details.form').forEach(panel=>panel.addEventListener('toggle',()=>{const slot=panel.querySelector('[data-form]');if(!panel.open||slot.firstChild)return;const wrapper=document.createElement('div');wrapper.className=slot.dataset.class;Object.assign(wrapper.dataset,{region:'na1',formId:slot.dataset.form,portalId:'9013951'});const script=document.createElement('script');script.src='https://js.hsforms.net/forms/embed/'+slot.dataset.path+'9013951.js';script.defer=true;const frame=document.createElement('iframe');frame.title='Formulario '+panel.querySelector('summary').textContent;const privacyStyle=slot.dataset.form==='9a70a3eb-5cb3-4680-aa3f-9d4d1a4a4780'?`<style>
-.hsfc-DataPrivacyField:has(input[name="LEGAL_CONSENT.processing"]):has(input[name="LEGAL_CONSENT.subscription_type_107200197"]) {
-  display: flex;
-  flex-direction: column;
-}
+document.querySelectorAll('details.form').forEach(panel=>panel.addEventListener('toggle',()=>{const slot=panel.querySelector('[data-form]');if(!panel.open||slot.firstChild)return;const wrapper=document.createElement('div');wrapper.className=slot.dataset.class;Object.assign(wrapper.dataset,{region:'na1',formId:slot.dataset.form,portalId:'9013951'});const script=document.createElement('script');script.src='https://js.hsforms.net/forms/embed/'+slot.dataset.path+'9013951.js';script.defer=true;const frame=document.createElement('iframe');frame.title='Formulario '+panel.querySelector('summary').textContent;const privacyStyle=`<style>
+.hsfc-DataPrivacyField { display: flex; flex-direction: column; }
+.hsfc-DataPrivacyField > .hsfc-Row:has(+ .hsfc-Row input[name="LEGAL_CONSENT.processing"]):has(> .hsfc-RichText) { order: -2; }
 .hsfc-DataPrivacyField > .hsfc-Row:has(input[name="LEGAL_CONSENT.processing"]) { order: -1; }
-.hsfc-DataPrivacyField > .hsfc-Row:has(> [id$="-pc"].hsfc-RichText) { order: -2; }
-.hsfc-DataPrivacyField:has(> .hsfc-Row > [id$="-pc"].hsfc-RichText):has(input[name="LEGAL_CONSENT.subscription_type_107200197"]) > .hsfc-Row:has(> [id$="-cc"].hsfc-RichText) { display: none; }
-</style>`:'';frame.srcdoc='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+privacyStyle+'<body>'+wrapper.outerHTML+script.outerHTML+'</body></html>';slot.append(frame)}));
+.hsfc-DataPrivacyField:has(> .hsfc-Row > .hsfc-RichText):has(> .hsfc-Row:has(> .hsfc-RichText) + .hsfc-Row input[name="LEGAL_CONSENT.processing"]) > .hsfc-Row:has(> .hsfc-RichText):has(+ .hsfc-Row input[name^="LEGAL_CONSENT.subscription_type_"]) { display: none; }
+</style>`;frame.srcdoc='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+privacyStyle+'<body>'+wrapper.outerHTML+script.outerHTML+'</body></html>';slot.append(frame)}));
 </script></body></html>
